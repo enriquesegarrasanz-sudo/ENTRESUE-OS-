@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENTRESUEÑOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FAFAF7;
+    --bg-warm: #F5F3EE;
+    --text: #1C1C1C;
+    --text-soft: #4A4A4A;
+    --text-muted: #8A8A85;
+    --accent: #B8956A;
+    --accent-light: #D4BFA0;
+    --dream-bg: #F0EDE6;
+    --dream-accent: #7B8FAD;
+    --border: #E2DFD8;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'Courier Prime', 'Courier New', monospace;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .cover-author {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-top: 16px;
+  }
+
+  .cover-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    animation: drift 2.8s ease-in-out infinite;
+  }
+  .cover-scroll svg { width: 14px; height: 14px; opacity: 0.5; }
+
+  @keyframes drift {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(5px); }
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 247, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .nav.hidden { transform: translateY(-100%); opacity: 0; }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-title {
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+
+  .nav-links a {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 88px 32px;
+  }
+
+  .section-label {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .section p {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--accent-light);
+    margin: 0 auto;
+  }
+
+  .divider-full {
+    max-width: 680px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── PULLQUOTE ─── */
+  .pullquote {
+    max-width: 560px;
+    margin: 72px auto;
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .pullquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    line-height: 1.6;
+    color: var(--text);
+    position: relative;
+  }
+
+  .pullquote p::before {
+    content: '\201C';
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--accent-light);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* ─── VIDEO EMBED ─── */
+  .media-block {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .media-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .video-embed {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #000;
+    margin-bottom: 12px;
+  }
+
+  .video-embed iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-caption {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ─── GALLERY (Drive images) ─── */
+  .gallery {
+    max-width: 680px;
+    margin: 48px auto 0;
+    padding: 0 32px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .gallery-item {
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--bg-warm);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+    position: relative;
+  }
+
+  .gallery-item iframe,
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    display: block;
+  }
+
+  .gallery-item.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 16/9;
+  }
+
+  .gallery-note {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .gallery-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 10px;
+    transition: opacity 0.3s;
+  }
+  .gallery-link:hover { opacity: 0.7; }
+  .gallery-link svg { width: 12px; height: 12px; }
+
+  .video-context {
+    font-size: 0.83rem;
+    line-height: 1.75;
+    color: var(--text-soft);
+    margin-top: 16px;
+    font-style: italic;
+  }
+
+  /* ─── SCREENPLAY ─── */
+  .screenplay-section {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .screenplay-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 72px 32px;
+  }
+
+  .screenplay-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .screenplay-header h2 {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sp-author {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .sp-draft {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .sp-slugline {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 36px 0 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .sp-action {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .sp-character {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 18px 0 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .sp-parenthetical {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 3px;
+  }
+
+  .sp-dialogue {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    max-width: 360px;
+    margin: 0 auto 14px;
+    text-align: center;
+    color: var(--text);
+  }
+
+  .sp-transition {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: right;
+    margin: 28px 0;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .sp-break {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* Dream sequence */
+  .dream-wrapper {
+    background: var(--dream-bg);
+    border-left: 3px solid var(--dream-accent);
+    padding: 28px 22px;
+    margin: 28px -22px;
+    border-radius: 0 3px 3px 0;
+    position: relative;
+  }
+
+  .dream-tag {
+    font-family: var(--sans);
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dream-accent);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .dream-wrapper .sp-slugline { color: var(--dream-accent); }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--text);
+    color: var(--bg);
+    text-align: center;
+    padding: 72px 32px;
+  }
+
+  .contact-section .section-title {
+    color: var(--bg);
+    margin-bottom: 12px;
+  }
+
+  .contact-section p {
+    color: rgba(250, 250, 247, 0.55);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+  }
+
+  .contact-link {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 12px 32px;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    transition: background 0.3s, color 0.3s;
+  }
+  .contact-link:hover {
+    background: var(--accent);
+    color: var(--text);
+  }
+
+  .contact-portfolio {
+    margin-top: 16px;
+    font-size: 0.72rem;
+  }
+  .contact-portfolio a {
+    color: rgba(250, 250, 247, 0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-portfolio a:hover { color: var(--accent); }
+
+  /* ─── FADE-IN ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .section { padding: 56px 24px; }
+    .screenplay-container { padding: 48px 20px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item { aspect-ratio: 16/10; }
+    .dream-wrapper { margin: 20px -10px; padding: 20px 14px; }
+    .sp-dialogue { max-width: 92%; }
+    .media-block, .gallery { padding: 0 24px; }
+  }
+
+  @media print {
+    .nav, .cover-scroll { display: none; }
+    .cover { min-height: auto; page-break-after: always; }
+    .fade-in { opacity: 1; transform: none; }
+  }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(8, 8, 8, 0.93);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+  }
+  .lightbox-overlay.open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 92vw;
+    max-height: 92vh;
+    cursor: default;
+    animation: lb-in 0.22s ease;
+  }
+  @keyframes lb-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .lightbox-inner img {
+    max-width: 90vw;
+    max-height: 86vh;
+    object-fit: contain;
+    display: block;
+    border-radius: 2px;
+  }
+
+  .lb-video-wrap {
+    width: min(86vw, 1100px);
+    aspect-ratio: 16/9;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .lb-video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: -38px;
+    right: 0;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.55);
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    transition: color 0.2s;
+    font-family: sans-serif;
+  }
+  .lb-close:hover { color: white; }
+
+  /* expand button — sits in corner of media, above iframe */
+  .expand-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    background: rgba(0,0,0,0.45);
+    color: rgba(255,255,255,0.85);
+    border: none;
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .expand-btn:hover { background: rgba(0,0,0,0.7); color: white; }
+  .expand-btn svg { width: 14px; height: 14px; }
+
+  /* all gallery items need relative for the expand button */
+  .gallery-item.is-img,
+  .gallery-item.is-video { position: relative; }
+  .gallery-item.is-img { cursor: default; }
+  .video-embed { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav hidden" id="nav">
+  <div class="nav-inner">
+    <div class="nav-title">Entresueños</div>
+    <ul class="nav-links">
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#tecnica">Técnica</a></li>
+      <li><a href="#guion">Guión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── COVER ─── -->
+<section class="cover">
+  <h1 class="cover-title">Entresueños</h1>
+  <p class="cover-author">un corto de Enrike Segarra</p>
+  <div class="cover-scroll">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M8 3v10M4 9l4 4 4-4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ─── CARTA PERSONAL ─── -->
+<div class="divider-full"></div>
+<section class="section fade-in" id="carta">
+  <span class="section-label">Carta personal</span>
+  <h2 class="section-title">Por qué este proyecto</h2>
+  <p>Este guión nace de un sueño que tuve de verdad. Estuve enamorado varios años de una compañera de clase de teatro y me costó mucho pasar página. Una noche soñé que nos encontrábamos en una playa, que la besaba, y que al besarla se deshacía en ceniza entre mis manos.</p>
+  <p>Me desperté llorando, pero no de tristeza. Sabía que nunca iba a estar con ella, y por primera vez lo sentía como algo que podía soltar. Ese sueño me liberó.</p>
+  <p>Estoy en un momento de abrazar lo que siento sin esconderlo. De sacar el lado sensible que he estado guardando demasiado tiempo. De hablar del deseo, de las emociones, de la sexualidad con naturalidad — como parte de la vida, no como algo que hay que disimular. Este corto es exactamente eso: una conversación real entre dos personas que pasa del humor a la intimidad al duelo, sin pedir permiso.</p>
+</section>
+
+<div class="pullquote fade-in">
+  <p>¿Cómo puede ser algo triste y a la vez bonito?</p>
+</div>
+
+<!-- ─── TÉCNICA ─── -->
+<div class="divider-full"></div>
+<section class="section fade-in" id="tecnica">
+  <span class="section-label">Propuesta visual</span>
+  <h2 class="section-title">Acción real + animación</h2>
+  <p>La escena del dormitorio se rueda en vídeo real. Cuando Iván empieza a contar el sueño, la imagen cambia: pasa a formato 4:3 y entra la animación.</p>
+  <p>La secuencia del sueño se hará con animación generada por inteligencia artificial. Los personajes animados tendrán el rostro de los actores — se harían sesiones de foto para capturar bien los rasgos.</p>
+</section>
+
+<!-- ─── VIDEO REFERENCIA ─── -->
+<div class="media-block fade-in">
+  <p class="media-label">Referencia de estilo</p>
+  <div class="video-embed">
+    <iframe 
+      id="refVideo"
+      src="https://drive.google.com/file/d/1uH0gMSf7i1dCVBtquZDfOKV282dDQbZF/preview" 
+      title="David Gilmour — The Girl In The Yellow Dress" 
+      allow="autoplay"
+      allowfullscreen>
+    </iframe>
+    <button class="expand-btn" onclick="openVideo('https://drive.google.com/file/d/1uH0gMSf7i1dCVBtquZDfOKV282dDQbZF/preview')" title="Expandir">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
+      </svg>
+    </button>
+  </div>
+  <p class="video-caption">David Gilmour — "The Girl In The Yellow Dress" · Animación de Danny Madden · 9.000 fotogramas pintados a mano</p>
+  <p class="video-context">Esta es la referencia principal. He investigado cómo está hecho y creo que puedo llegar a algo semejante — conlleva trabajo, pero es alcanzable con las herramientas actuales de IA.</p>
+</div>
+
+<!-- ─── GALERÍA DE PRUEBAS ─── -->
+<div class="gallery fade-in">
+  <p class="media-label" style="margin-top: 48px;">Capacidades actuales de la IA</p>
+  
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Imagen 1 -->
+    <div class="gallery-item is-img">
+      <img src="https://lh3.googleusercontent.com/d/1pwvb-ghjABkGYQ_WXsbm0dq_PtoDHlR4" alt="Prueba de animación 1" loading="lazy">
+      <button class="expand-btn" onclick="openImg('https://lh3.googleusercontent.com/d/1pwvb-ghjABkGYQ_WXsbm0dq_PtoDHlR4')" title="Ampliar">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+      </button>
+    </div>
+    <!-- Imagen 2 -->
+    <div class="gallery-item is-img">
+      <img src="https://lh3.googleusercontent.com/d/1KwiIevRMdKp6_kPEKd4lcR9EzJW0MyoS" alt="Prueba de animación 2" loading="lazy">
+      <button class="expand-btn" onclick="openImg('https://lh3.googleusercontent.com/d/1KwiIevRMdKp6_kPEKd4lcR9EzJW0MyoS')" title="Ampliar">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+      </button>
+    </div>
+    <!-- Imagen 3 -->
+    <div class="gallery-item is-img">
+      <img src="https://lh3.googleusercontent.com/d/1ZZMSVAIpD8rlep23xpUTRI2FnWLN5OJq" alt="Prueba de animación 3" loading="lazy">
+      <button class="expand-btn" onclick="openImg('https://lh3.googleusercontent.com/d/1ZZMSVAIpD8rlep23xpUTRI2FnWLN5OJq')" title="Ampliar">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+      </button>
+    </div>
+    <!-- Vídeo de prueba — se reproduce aquí, botón esquina para expandir -->
+    <div class="gallery-item wide is-video">
+      <iframe 
+        src="https://drive.google.com/file/d/1qr29tUiLmsfNa5y5_31gveTsfZW3_FHY/preview" 
+        allow="autoplay"
+        allowfullscreen>
+      </iframe>
+      <button class="expand-btn" onclick="openVideo('https://drive.google.com/file/d/1qr29tUiLmsfNa5y5_31gveTsfZW3_FHY/preview')" title="Expandir">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <p class="gallery-note">Pruebas realizadas para explorar las posibilidades de la IA. No son el resultado final — son una demostración de hasta dónde puede llegar la tecnología.</p>
+  
+  <a class="gallery-link" href="https://drive.google.com/drive/folders/1-yglL0DpDmcqLg-krYtqGSva30DGJyJG?usp=sharing" target="_blank" rel="noopener">
+    Ver todos los materiales
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4l4 4-4 4"/></svg>
+  </a>
+</div>
+
+<div class="divider" style="margin-top: 80px; margin-bottom: 0;"></div>
+
+<!-- ─── EL PROYECTO ─── -->
+<section class="section fade-in" id="proyecto">
+  <span class="section-label">El proyecto</span>
+  <h2 class="section-title">Un cortometraje</h2>
+  <p>El punto de partida es personal — forma parte de mi portfolio de actor — pero el proyecto está pensado para vivir en festivales y se va a producir con todos los cuidados que merece una historia así.</p>
+  <p>Una sola localización, dos actores, y una propuesta visual que no se ve habitualmente en el circuito de cortos. Eso, en festivales, es exactamente lo que abre puertas.</p>
+</section>
+
+<div class="divider-full"></div>
+
+<!-- ─── GUIÓN ─── -->
+<section class="screenplay-section" id="guion">
+  <div class="screenplay-container">
+
+    <div class="screenplay-header">
+      <h2>Entresueños</h2>
+      <div class="sp-author">Escrito por Enrike Segarra</div>
+      <div class="sp-draft">Borrador v4 · Mayo 2026</div>
+    </div>
+
+    <div class="sp-slugline">INT. DORMITORIO — NOCHE</div>
+    <div class="sp-action">Una luz baja. Sara e Iván, abrazados en la cama.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">¿Te habías imaginado alguna vez que acabaríamos así?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">¿Así cómo?</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">Pues así, en la cama.</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">No y sí.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">¿Eso qué significa?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Pues... la verdad. Ahora, ni por asomo me imaginaba que esto podría ocurrir. Pero antes... sabes lo coladito que estaba de ti. Me acuerdo que en clase me quedaba mirándote como un idiota... Incluso llegué a soñar contigo.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-parenthetical">(juguetona y con curiosidad)</div>
+    <div class="sp-dialogue">¿Con qué soñabas conmigo, eh? ¿Y qué tipo de sueños tenías?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Bueno, ya sabes cómo son los sueños: a veces simplemente aparecías porque sí, sin ninguna explicación, otros eran muy locos, otros...</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-parenthetical">(con curiosidad y picardía)</div>
+    <div class="sp-dialogue">¿Tuviste sueños guarros conmigo?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-parenthetical">(se queda un poco cortado, tímido)</div>
+    <div class="sp-dialogue">Sí, pero esos no los recuerdo muy bien.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-parenthetical">(juguetona)</div>
+    <div class="sp-dialogue">Venga... no seas aguafiestas. Hace un rato no te has cortado ni un pelo. ¿Ahora te vas a poner tímido?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Vale... vale. Pero en verdad solo recuerdo el final de un sueño. Simplemente recuerdo... recuerdo que me corría en tu boca.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">Vaya... Menudo sueño... Yo pensaba que sería algo más sensual o romántico. Con lo ñoño que tú eres. Y resulta que en sueños eres un hetero básico.</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-parenthetical">(riéndose)</div>
+    <div class="sp-dialogue">Te he sido sincero. De sueños guarros, solo recuerdo ese.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">Menudo romántico... ¿Y qué otro tipo de sueños recuerdas?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Recuerdo uno triste y a la vez bonito.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-parenthetical">(para sí misma, casi sin querer)</div>
+    <div class="sp-dialogue">¿Cómo puede ser algo triste y a la vez bonito?</div>
+
+    <div class="sp-action">Iván no responde. Silencio.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">¿Qué ocurría en el sueño?</div>
+
+    <div class="sp-action">La imagen cambia. Formato 4:3, animación.</div>
+
+    <div class="sp-break"></div>
+
+    <!-- SUEÑO 1 -->
+    <div class="dream-wrapper">
+      <span class="dream-tag">Animación · 4:3</span>
+      <div class="sp-slugline">EXT. PLAYA ABSTRACTA — DÍA (SUEÑO)</div>
+      <div class="sp-action">Una playa de luz blanca, sin horizonte. Sara e Iván, los dos de blanco, en extremos opuestos del plano. Caminan despacio, el uno hacia el otro.</div>
+
+      <div class="sp-character">IVÁN (V.O.)</div>
+      <div class="sp-dialogue">Estábamos los dos en la playa, muy lejos el uno del otro. Tú llevabas un vestido blanco largo, estabas preciosa, parecías una ninfa. Nos mirábamos fijamente a los ojos y, poco a poco, nos acercábamos. Cada vez que dábamos unos pasos, nos decíamos una frase, como si fuera uno de los ejercicios de clase. Y aunque estuviéramos tan lejos, escuchábamos cada palabra, susurrándonos al oído, como si estuviéramos el uno al lado del otro.</div>
+    </div>
+
+    <div class="sp-break"></div>
+
+    <div class="sp-slugline">INT. DORMITORIO — NOCHE</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">¿Qué nos decíamos?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">No me acuerdo.</div>
+
+    <div class="sp-break"></div>
+
+    <!-- SUEÑO 2 -->
+    <div class="dream-wrapper">
+      <span class="dream-tag">Animación · 4:3</span>
+      <div class="sp-slugline">EXT. PLAYA ABSTRACTA — DÍA (SUEÑO)</div>
+      <div class="sp-action">A cada paso que los acerca, uno dice una frase. Se oyen nítidas, susurradas al oído.</div>
+
+      <div class="sp-character">IVÁN</div>
+      <div class="sp-dialogue">No me gustas. No te quiero. Te odio.</div>
+
+      <div class="sp-character">SARA</div>
+      <div class="sp-dialogue">Me gustas. Te quiero. Te amo.</div>
+    </div>
+
+    <div class="sp-break"></div>
+
+    <div class="sp-slugline">INT. DORMITORIO — NOCHE</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Y cuando nos acercábamos...</div>
+
+    <div class="sp-action">Iván se detiene. Silencio.</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">¿Qué ocurría?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Nos encontrábamos de frente y te acariciaba la cara con mucho cuidado, y te miraba con lástima, como si supiera lo que iba a ocurrir...</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">¿Y qué ocurría?</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">No lo sé.</div>
+
+    <div class="sp-break"></div>
+
+    <!-- SUEÑO FINAL -->
+    <div class="dream-wrapper">
+      <span class="dream-tag">Animación · 4:3</span>
+      <div class="sp-slugline">EXT. PLAYA ABSTRACTA — DÍA (SUEÑO)</div>
+      <div class="sp-action">Frente a frente. Iván se inclina y la besa.</div>
+      <div class="sp-action">Al besarla, Sara se deshace en ceniza. Se desvanece despacio, hasta no dejar nada.</div>
+      <div class="sp-action">La imagen se apaga.</div>
+    </div>
+
+    <div class="sp-break"></div>
+
+    <div class="sp-slugline">INT. DORMITORIO — NOCHE</div>
+    <div class="sp-action">Vuelve la imagen real. Los dos en silencio. Un silencio largo. Diez, quince segundos.</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-dialogue">Bueno... ¿Te apetece cenar algo?</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">Sí, claro. La verdad que me muero de hambre.</div>
+
+    <div class="sp-action">Se levantan.</div>
+
+    <div class="sp-character">IVÁN</div>
+    <div class="sp-parenthetical">(bromeando)</div>
+    <div class="sp-dialogue">¿No te has quedado satisfecha?</div>
+
+    <div class="sp-character">SARA</div>
+    <div class="sp-dialogue">No seas tonto... no lo decía por ahí. No te pongas tan hetero básico.</div>
+
+    <div class="sp-transition">CORTE A NEGRO.</div>
+
+  </div>
+</section>
+
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox-overlay" id="lightbox">
+  <div class="lightbox-inner" id="lbInner">
+    <button class="lb-close" onclick="closeLb()">✕</button>
+  </div>
+</div>
+
+<script>
+  // ─── Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // ─── Nav: show after cover
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    window.scrollY > window.innerHeight * 0.8
+      ? nav.classList.remove('hidden')
+      : nav.classList.add('hidden');
+  });
+
+  // ─── Lightbox
+  const lb      = document.getElementById('lightbox');
+  const lbInner = document.getElementById('lbInner');
+
+  function openImg(src) {
+    lbInner.innerHTML = '<button class="lb-close" onclick="closeLb()">✕</button>';
+    const img = document.createElement('img');
+    img.src = src;
+    lbInner.appendChild(img);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openVideo(src) {
+    lbInner.innerHTML = '<button class="lb-close" onclick="closeLb()">✕</button>';
+    const wrap = document.createElement('div');
+    wrap.className = 'lb-video-wrap';
+    wrap.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    lbInner.appendChild(wrap);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    // Stop any playing video by blanking its src momentarily
+    const iframe = lbInner.querySelector('iframe');
+    if (iframe) { const s = iframe.src; iframe.src = ''; iframe.src = s; }
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close on backdrop click
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+  // Close on Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+
+</body>
+</html>
