@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ENTRESUEÑOS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://drive.google.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="https://drive.google.com">
+<link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -667,14 +671,14 @@
 <div class="media-block fade-in">
   <p class="media-label">Referencia de estilo</p>
   <div class="video-embed">
-    <iframe 
+    <iframe
       id="refVideo"
-      src="https://drive.google.com/file/d/1uH0gMSf7i1dCVBtquZDfOKV282dDQbZF/preview" 
-      title="David Gilmour — The Girl In The Yellow Dress" 
+      data-src="https://drive.google.com/file/d/1uH0gMSf7i1dCVBtquZDfOKV282dDQbZF/preview?hd=1"
+      title="David Gilmour — The Girl In The Yellow Dress"
       allow="autoplay"
       allowfullscreen>
     </iframe>
-    <button class="expand-btn" onclick="openVideo('https://drive.google.com/file/d/1uH0gMSf7i1dCVBtquZDfOKV282dDQbZF/preview')" title="Expandir">
+    <button class="expand-btn" onclick="openVideo('https://drive.google.com/file/d/1uH0gMSf7i1dCVBtquZDfOKV282dDQbZF/preview?hd=1')" title="Expandir">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
       </svg>
@@ -712,12 +716,12 @@
     </div>
     <!-- Vídeo de prueba — se reproduce aquí, botón esquina para expandir -->
     <div class="gallery-item wide is-video">
-      <iframe 
-        src="https://drive.google.com/file/d/1qr29tUiLmsfNa5y5_31gveTsfZW3_FHY/preview" 
+      <iframe
+        data-src="https://drive.google.com/file/d/1qr29tUiLmsfNa5y5_31gveTsfZW3_FHY/preview?hd=1"
         allow="autoplay"
         allowfullscreen>
       </iframe>
-      <button class="expand-btn" onclick="openVideo('https://drive.google.com/file/d/1qr29tUiLmsfNa5y5_31gveTsfZW3_FHY/preview')" title="Expandir">
+      <button class="expand-btn" onclick="openVideo('https://drive.google.com/file/d/1qr29tUiLmsfNa5y5_31gveTsfZW3_FHY/preview?hd=1')" title="Expandir">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
         </svg>
@@ -925,6 +929,21 @@
 </div>
 
 <script>
+  // ─── Lazy-load iframes
+  const iframeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const iframe = e.target;
+        if (iframe.dataset.src) {
+          iframe.src = iframe.dataset.src;
+          delete iframe.dataset.src;
+        }
+        iframeObs.unobserve(iframe);
+      }
+    });
+  }, { rootMargin: '200px 0px' });
+  document.querySelectorAll('iframe[data-src]').forEach(el => iframeObs.observe(el));
+
   // ─── Scroll fade-in
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
